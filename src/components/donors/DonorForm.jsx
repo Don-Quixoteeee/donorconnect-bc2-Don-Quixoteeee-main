@@ -1,3 +1,6 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { createDonorSchema } from '@/lib/validation/donor-schema'
@@ -5,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 export default function DonorForm({ onSuccess }) {
+  const router = useRouter()
   const {
     register,
     handleSubmit,
@@ -23,6 +27,8 @@ export default function DonorForm({ onSuccess }) {
     if (res.ok) {
       reset()
       if (onSuccess) onSuccess()
+      // Redirect to donors list page after successful creation
+      router.push('/donors')
     }
   }
 
